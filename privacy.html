@@ -43,15 +43,17 @@
     <tr><td>บันทึกการดูแล</td><td>การกินนม ผ้าอ้อม การนอน น้ำหนัก ส่วนสูง</td></tr>
     <tr><td>ข้อมูลสุขภาพ (ข้อมูลอ่อนไหว)</td><td>อุณหภูมิ อาการ ยาที่ให้ ลักษณะอุจจาระ การพาไปพบแพทย์ และคำเตือนที่ระบบส่ง</td></tr>
     <tr><td>ข้อความที่พิมพ์</td><td>ข้อความที่ใช้บันทึก (เก็บไว้เพื่อตรวจสอบความถูกต้องของการบันทึก)</td></tr>
-    <tr><td>คำถามถึงหมอ</td><td>ข้อความที่พิมพ์ต่อจากคำว่า "ถามหมอ" เก็บไว้แสดงในรูป "สรุปให้หมอ" จนกว่าคุณจะลบ
+    <tr><td>คำถามที่จดไว้ถามหมอ</td><td>ข้อความที่พิมพ์ต่อจากคำว่า "จดคำถาม" หรือ "ถามหมอ" เก็บไว้แสดงในรูป "สรุปให้หมอ" จนกว่าคุณจะลบ
       (จดน้องไม่ได้ส่งคำถามให้แพทย์คนใด) ส่วนรูปสรุปให้หมอสร้างใหม่ทุกครั้งที่เปิดจากบันทึกของครอบครัว ไม่เก็บรูปไว้
       และเปิดได้ผ่านลิงก์เฉพาะของครอบครัวภายใน 30 วัน</td></tr>
     <tr><td>คำติชม</td><td>ข้อความที่พิมพ์ต่อจากคำว่า "ติชม" (ใช้ปรับปรุงบริการ)</td></tr>
     <tr><td>การสนับสนุน (ถ้าคุณโอน)</td><td>ชื่อผู้โอน ยอดเงิน และเวลา ที่ธนาคารแจ้งมา ใช้ทำบัญชีรายรับเท่านั้น
       ส่วนการกดเลือกยอดสนับสนุน เราเก็บแค่ยอดและเวลา ไม่ผูกกับแชทหรือผู้ใช้</td></tr>
+    <tr><td>การซื้อจดน้องเต็มเล่ม</td><td>แพ็กที่ซื้อ ยอดเงิน เวลา การคืนเงิน และอีเมลที่คุณกรอกในหน้าชำระเงิน (ใช้ส่งใบเสร็จและติดต่อเรื่องการชำระเงิน)
+      ข้อมูลบัตรและบัญชีธนาคารกรอกที่หน้าของ Stripe โดยตรง เราไม่เห็นและไม่เก็บ</td></tr>
     <tr><td>การตั้งค่า</td><td>รอบนม การเตือน ช่วงห้ามรบกวน ภาษา ที่วัดไข้</td></tr>
   </table>
-  <p>เราไม่เก็บเบอร์โทรศัพท์ อีเมล ที่อยู่ หรือรูปภาพ และไม่ใช้คุกกี้ติดตามบนเว็บไซต์นี้</p>
+  <p>เราไม่เก็บเบอร์โทรศัพท์ ที่อยู่ หรือรูปภาพ ไม่เก็บอีเมลยกเว้นอีเมลที่กรอกตอนซื้อเต็มเล่ม และไม่ใช้คุกกี้ติดตามบนเว็บไซต์นี้</p>
 
   <h2>3. เราใช้ข้อมูลเพื่อ</h2>
   <ul>
@@ -77,6 +79,7 @@
     <li><b>Anthropic (Claude)</b> อ่านข้อความที่ระบบอ่านเองไม่ออก และแปลข้อความเป็นภาษาอังกฤษ
       (ส่งเฉพาะข้อความนั้น ชื่อเล่น และอายุของลูก ไม่ส่งรหัส LINE) <b>AI ไม่ได้เป็นผู้ตัดสินว่าอาการอันตรายหรือไม่</b></li>
     <li><b>OpenAI</b> แปลงข้อความเสียงเป็นตัวอักษร เฉพาะเมื่อเปิดใช้การบันทึกด้วยเสียง</li>
+    <li><b>Stripe</b> รับชำระเงินค่าเต็มเล่ม (บัตรและพร้อมเพย์) และส่งใบเสร็จ ไม่ได้รับข้อมูลการดูแลหรือสุขภาพของลูก</li>
   </ul>
 
   <h2>6. ระยะเวลาเก็บรักษา</h2>
@@ -131,15 +134,18 @@
     <tr><td>Care logs</td><td>Feeds, diapers, sleep, weight, height</td></tr>
     <tr><td>Health data (sensitive)</td><td>Temperature, symptoms, medicine, stool details, doctor visits, warnings sent</td></tr>
     <tr><td>Messages you type</td><td>The text used to log something (kept to check logs are correct)</td></tr>
-    <tr><td>Questions for the doctor</td><td>What you type after "ask doctor", kept to show on the "for the doctor"
+    <tr><td>Questions for the doctor</td><td>What you type after "จดคำถาม" / "ask doctor", kept to show on the "for the doctor"
       picture until you delete it (JodNong does not send questions to any doctor). The picture is drawn from the
       family's logs each time it is opened, is not stored, and opens only through the family's own link for 30 days</td></tr>
     <tr><td>Feedback</td><td>What you type after "feedback" (used to improve the service)</td></tr>
     <tr><td>Support (if you transfer)</td><td>The payer name, amount and time your bank sends us, used only for our income
       records. When you pick a support amount we store only the amount and time, not linked to any chat or user</td></tr>
+    <tr><td>Full Book purchases</td><td>The plan, amount, time and the email you type on the payment page (for receipts and
+      payment questions). Card and bank details are entered on Stripe's page; we never see or store them</td></tr>
     <tr><td>Settings</td><td>Interval, reminders, quiet hours, language, temperature site</td></tr>
   </table>
-  <p>We do not collect phone numbers, email, addresses or photos, and this website uses no tracking cookies.</p>
+  <p>We do not collect phone numbers, addresses or photos, nor email except the one typed when buying the Full Book,
+    and this website uses no tracking cookies.</p>
 
   <h2>3. How we use it</h2>
   <ul>
@@ -166,6 +172,7 @@
     <li><b>Anthropic (Claude)</b>: reads messages the rules can't understand, and translates replies into English
       (only that text, the nickname and age are sent; no LINE IDs). <b>AI never decides whether something is dangerous.</b></li>
     <li><b>OpenAI</b>: turns voice notes into text, only if voice logging is switched on</li>
+    <li><b>Stripe</b>: takes Full Book payments (card and PromptPay) and sends receipts; it gets no care or health data</li>
   </ul>
 
   <h2>6. How long we keep it</h2>
@@ -207,6 +214,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/logo.png" alt="">จดน้อง</a>
+    <a href="terms.html"><span class="th">เงื่อนไขการใช้บริการ</span><span class="en">Terms</span></a>
     <span><span class="th">ติดต่อ</span><span class="en">Contact</span>: <a data-mail href="#"><span data-fill="email"></span></a></span>
     <span>© 2026 จดน้อง</span>
   </div>

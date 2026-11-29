@@ -226,3 +226,30 @@ ol.mini li::before { content: counter(m); position: absolute; left: 0; top: 1px;
 .ppqr figcaption { margin-top: 8px; color: var(--muted); font-size: 14px; }
 @media (max-width: 720px) { .support { grid-template-columns: 1fr; } .ppqr { justify-self: center; } }
 [hidden] { display: none !important; }
+
+/* ---- pricing (12i) ---- */
+.compare { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 16px; }
+.compare th { padding: 12px 6px; text-align: center; font-weight: 600; vertical-align: middle; }
+.compare th:first-child { text-align: left; padding-left: 0; }
+.compare th small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+.compare th.f { background: #F6F3EC; border-radius: 14px 14px 0 0; width: 22%; }
+.compare th.p { background: var(--ink); color: #fff; border-radius: 14px 14px 0 0; width: 26%; }
+.compare th.p svg { vertical-align: -7px; margin-right: 4px; }
+.compare td { padding: 10px 6px; border-bottom: 1px solid #F1E8DA; }
+.compare td small { display: block; font-size: 13px; color: var(--muted); }
+.compare td.f, .compare td.p { text-align: center; }
+.compare td.f { background: #FBF9F5; } .compare td.p { background: #FDF0EC; }
+.compare tr.grp td { border: 0; background: none; padding-top: 18px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.tick { display: inline-block; width: 24px; height: 24px; border-radius: 50%; background: #2E7D4F; position: relative; vertical-align: middle; }
+.tick::after { content: ""; position: absolute; left: 8px; top: 4px; width: 6px; height: 11px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.dash { display: inline-block; width: 16px; height: 3px; border-radius: 2px; background: #CFC7B8; vertical-align: middle; }
+.plans-h { margin: 32px 0 14px; }
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+.plan { position: relative; text-align: center; border: 2px solid #EFE6D6; border-radius: var(--radius); padding: 16px 6px 12px; background: var(--surface); }
+.plan .n { color: var(--muted); font-size: 15px; }
+.plan .v { font-size: 30px; font-weight: 600; line-height: 1.2; }
+.plan .v span { font-size: 14px; font-weight: 500; color: var(--muted); }
+.plan .m { color: var(--muted); font-size: 14px; }
+.plan .s { color: #2E7D4F; font-size: 13px; font-weight: 600; }
+.plan.best { border-color: var(--ink); background: #FDF0EC; }
+.plan .tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 12px; border-radius: 999px; white-space: nowrap; }
