@@ -51,8 +51,10 @@
   var box = document.getElementById("support"), img = document.getElementById("ppqr");
   if (box && img) {
     var show = function (amt, count) {
+      var open = amt === "open";   // no amount in the QR: typed in the bank app
       img.src = bot + "/promptpay/" + amt + ".png" + (count ? "?src=web" : "");
-      document.getElementById("ppamt").textContent = amt;
+      document.getElementById("ppamt").textContent = open ? (document.documentElement.lang === "en" ? "any amount" : "ระบุยอดเองในแอปธนาคาร") : amt;
+      document.getElementById("ppunit").hidden = open;
       box.querySelectorAll("[data-amt]").forEach(function (b) {
         b.setAttribute("aria-pressed", b.getAttribute("data-amt") === String(amt) ? "true" : "false");
       });
@@ -64,7 +66,7 @@
     box.querySelectorAll("[data-amt]").forEach(function (b) {
       b.addEventListener("click", function () { show(b.getAttribute("data-amt"), true); });
     });
-    show(69, false);   // first view isn't counted as a choice
+    show(49, false);   // first view isn't counted as a choice
   }
 
   // ---------- tap an example to copy it ----------
