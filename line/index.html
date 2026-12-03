@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>เพิ่มจดน้องเป็นเพื่อนใน LINE</title>
+<script>
+  /* jodnong.com/line?from=mom1 → the bot counts the tap (tag only: no IP, no cookie) → LINE add-friend page */
+  (function () {
+    var tag = new URLSearchParams(location.search).get("from") || "direct";
+    location.replace("https://mommorist.onrender.com/go/line?from=" + encodeURIComponent(tag));
+  })();
+</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:3rem 1rem;color:#4a3f33}a{color:#06c755}</style>
+</head>
+<body>
+<p>กำลังพาไปเพิ่มจดน้องเป็นเพื่อนใน LINE…</p>
+<p><a href="https://line.me/R/ti/p/@jodnong">ถ้าไม่ไปเอง แตะที่นี่</a></p>
+</body>
+</html>
