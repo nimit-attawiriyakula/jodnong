@@ -1,4 +1,6 @@
-/* Language switch, LINE links, QR code, tap-to-copy examples. No tracking, no cookies. */
+/* Language switch, LINE links, QR code, tap-to-copy examples. No cookies.
+   "Add on LINE" buttons go through the bot's /go/line, which counts the tap by button (no IP, no cookie) and
+   sends the person straight on to LINE. The QR code stays a direct link. */
 (function () {
   var C = window.MOMMORIST || {};
   var id = (C.lineId || "").trim();
@@ -36,7 +38,11 @@
     if (v && v.indexOf("[") < 0) el.classList.remove("ph");   // highlighted until filled in config.js
   });
   document.querySelectorAll("[data-mail]").forEach(function (a) { a.href = "mailto:" + (C.email || ""); });
-  document.querySelectorAll("[data-add]").forEach(function (a) { a.href = addUrl; });
+  var botBase = (C.botUrl || "https://mommorist.onrender.com").replace(/\/$/, "");
+  document.querySelectorAll("[data-add]").forEach(function (a) {
+    var tag = a.getAttribute("data-add") || "web";
+    a.href = botBase + "/go/line?from=" + encodeURIComponent(tag);
+  });
   setLang(q === "en" || q === "th" ? q : (saved || "th"));
 
   // ---------- QR (desktop) ----------
